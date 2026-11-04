@@ -1,0 +1,19 @@
+purge:
+  fields:
+    max_inactive_hours:
+      example: 48
+      selector:
+        number:
+          min: 1
+          step: 1
+          mode: box
+          unit_of_measurement: h
+    exclude_clients:
+      example: "https://home-assistant.io/android"
+      selector:
+        text:
+          multiple: true
+    dry_run:
+      default: false
+      selector:
+        boolean:

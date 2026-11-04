@@ -1,0 +1,61 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Token Cleanup",
+        "description": "Defaults for the action token_cleanup.purge. The integration does not remove anything on its own; call the action from an automation.",
+        "data": {
+          "max_inactive_hours": "Remove login tokens unused for more than",
+          "exclude_clients": "Client IDs to keep"
+        },
+        "data_description": {
+          "max_inactive_hours": "Hours since the last use of a login (refresh) token.",
+          "exclude_clients": "Login tokens of these clients are never removed. The defaults are the Home Assistant Companion apps."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Token Cleanup is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Token Cleanup",
+        "data": {
+          "max_inactive_hours": "Remove login tokens unused for more than",
+          "exclude_clients": "Client IDs to keep"
+        },
+        "data_description": {
+          "max_inactive_hours": "Hours since the last use of a login (refresh) token.",
+          "exclude_clients": "Login tokens of these clients are never removed. The defaults are the Home Assistant Companion apps."
+        }
+      }
+    }
+  },
+  "services": {
+    "purge": {
+      "name": "Purge inactive login tokens",
+      "description": "Removes login (refresh) tokens of all non-system users that have not been used for a while. Long-lived access tokens are never removed.",
+      "fields": {
+        "max_inactive_hours": {
+          "name": "Maximum inactivity",
+          "description": "Overrides the configured number of hours."
+        },
+        "exclude_clients": {
+          "name": "Client IDs to keep",
+          "description": "Overrides the configured list of client IDs whose tokens are kept."
+        },
+        "dry_run": {
+          "name": "Dry run",
+          "description": "Only report which tokens would be removed."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Token Cleanup is not set up. Add the integration first."
+    }
+  }
+}

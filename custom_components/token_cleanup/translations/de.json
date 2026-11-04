@@ -1,0 +1,61 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Token Cleanup",
+        "description": "Standardwerte für die Aktion token_cleanup.purge. Die Integration löscht nichts von sich aus; rufe die Aktion in einer Automation auf.",
+        "data": {
+          "max_inactive_hours": "Anmelde-Tokens löschen, wenn unbenutzt seit mehr als",
+          "exclude_clients": "Diese Client-IDs behalten"
+        },
+        "data_description": {
+          "max_inactive_hours": "Stunden seit der letzten Nutzung eines Anmelde-Tokens (Refresh-Token).",
+          "exclude_clients": "Anmelde-Tokens dieser Clients werden nie gelöscht. Standard sind die Home Assistant Companion-Apps."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Token Cleanup ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Token Cleanup",
+        "data": {
+          "max_inactive_hours": "Anmelde-Tokens löschen, wenn unbenutzt seit mehr als",
+          "exclude_clients": "Diese Client-IDs behalten"
+        },
+        "data_description": {
+          "max_inactive_hours": "Stunden seit der letzten Nutzung eines Anmelde-Tokens (Refresh-Token).",
+          "exclude_clients": "Anmelde-Tokens dieser Clients werden nie gelöscht. Standard sind die Home Assistant Companion-Apps."
+        }
+      }
+    }
+  },
+  "services": {
+    "purge": {
+      "name": "Inaktive Anmelde-Tokens löschen",
+      "description": "Löscht Anmelde-Tokens (Refresh-Tokens) aller Benutzer ausser System-Benutzern, die eine Weile nicht benutzt wurden. Langlebige Zugriffstokens werden nie gelöscht.",
+      "fields": {
+        "max_inactive_hours": {
+          "name": "Maximale Inaktivität",
+          "description": "Überschreibt die eingestellte Anzahl Stunden."
+        },
+        "exclude_clients": {
+          "name": "Diese Client-IDs behalten",
+          "description": "Überschreibt die eingestellte Liste der Client-IDs, deren Tokens behalten werden."
+        },
+        "dry_run": {
+          "name": "Testlauf",
+          "description": "Nur melden, welche Tokens gelöscht würden."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Token Cleanup ist nicht eingerichtet. Füge zuerst die Integration hinzu."
+    }
+  }
+}
