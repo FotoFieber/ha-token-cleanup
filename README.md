@@ -109,7 +109,7 @@ small `max_inactive_hours`.
 ## Development
 
 ```sh
-pip install pytest-homeassistant-custom-component ruff
+pip install "pytest-homeassistant[bluetooth]" ruff
 ruff check . && ruff format --check .
 python -m pytest -q
 ```

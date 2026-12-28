@@ -9,10 +9,14 @@ license = "Apache-2.0"
 requires-python = ">=3.13"
 
 [project.optional-dependencies]
-test = ["pytest-homeassistant-custom-component"]
+# The bluetooth extra pins the habluetooth version that the shared fixtures patch.
+test = ["pytest-homeassistant[bluetooth]"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+# Let Home Assistant install its httpx alias before respx is imported.
+addopts = "-p no:respx"
 testpaths = ["tests"]
 pythonpath = ["."]
 
