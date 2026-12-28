@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - Requires Home Assistant 2025.6.0. The minimum was given as 2025.1.0, but the
   integration never loaded on versions before 2025.6.
