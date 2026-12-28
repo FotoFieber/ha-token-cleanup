@@ -15,7 +15,7 @@ jobs:
   hassfest:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: home-assistant/actions/hassfest@master
 
   hacs:
@@ -26,12 +26,28 @@ jobs:
           category: integration
 
   tests:
+    name: tests (${{ matrix.name }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: latest Home Assistant
+            python: "3.14"
+            packages: pytest-homeassistant[bluetooth]
+          # Keep in step with "homeassistant" in hacs.json. The successor package
+          # starts at 2026.11, so this uses the old one with the dependency
+          # versions of that Home Assistant release (its aiodns needs pycares 4).
+          - name: Home Assistant 2025.6.0
+            python: "3.13"
+            packages: >-
+              pytest-homeassistant-custom-component==0.13.251 "pycares<5"
+              -c https://raw.githubusercontent.com/home-assistant/core/2025.6.0/homeassistant/package_constraints.txt
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.14"
-      - run: pip install "pytest-homeassistant[bluetooth]" ruff
+          python-version: ${{ matrix.python }}
+      - run: pip install ruff ${{ matrix.packages }}
       - run: ruff check . && ruff format --check .
       - run: python -m pytest -q

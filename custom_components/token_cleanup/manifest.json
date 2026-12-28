@@ -1,6 +1,7 @@
 {
   "domain": "token_cleanup",
   "name": "Token Cleanup",
+  "categories": ["computers_network"],
   "codeowners": ["@FotoFieber"],
   "config_flow": true,
   "dependencies": [],

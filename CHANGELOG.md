@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Requires Home Assistant 2025.6.0. The minimum was given as 2025.1.0, but the
+  integration never loaded on versions before 2025.6.
+- Added an integration category to the manifest.
+
 ## 0.1.0
 
 - First release: action `token_cleanup.purge` removes login (refresh) tokens

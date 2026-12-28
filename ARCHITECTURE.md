@@ -58,6 +58,7 @@ hass.auth.async_remove_refresh_token(token)   Home Assistant auth store
 
 - Tests: `pytest-homeassistant`, using the real auth manager for the action
   tests. Each release of it is tied to the matching Home Assistant release, so CI
-  always tests against the latest stable version.
+  always tests against the latest stable version. A second job tests the minimum
+  version from `hacs.json`.
 - CI (`.github/workflows/validate.yml`): hassfest, HACS validation, ruff and
   pytest on every push and weekly.
